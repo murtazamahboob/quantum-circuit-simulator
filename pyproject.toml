@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-circuit-simulator"
+version = "1.0.0"
+description = "State-vector quantum circuit simulator from scratch in pure NumPy: H/X/Y/Z/S/T and Rx/Ry/Rz gates, CNOT/CZ, seeded measurement, Bell and GHZ states, Deutsch-Jozsa and Grover search verified against theory, SVG circuit diagrams. Fully offline, deterministic, no quantum SDK, no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+qsim = "qsim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
